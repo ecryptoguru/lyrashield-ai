@@ -57,7 +57,7 @@ jobs:
   # deployment without adding an enforceable guarantee to this path.
   deploy-azure:
     needs: [routing]
-    if: needs.routing.outputs.current-main == 'true' && needs.routing.outputs.azure-deploy == 'true'
+    if: needs.routing.outputs.current-main == 'true' && needs.routing.outputs.azure-deploy == 'true' && vars.AZURE_RESOURCE_GROUP != ''
     uses: ./.github/workflows/deploy-azure.yml
     with:
       source_sha: ${{ github.sha }}
