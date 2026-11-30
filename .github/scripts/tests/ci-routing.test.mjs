@@ -718,9 +718,11 @@ test("Azure and marketing releases route the exact current merged SHA independen
     assert.ok(release)
     if (route === "azure") {
       assert.match(release, /needs: \[routing\]/)
+      assert.match(release, /if: .*&& vars\.AZURE_RESOURCE_GROUP != ''$/m)
       assert.doesNotMatch(release, /cold_release: true/)
     } else {
       assert.match(release, /needs: routing/)
+      assert.doesNotMatch(release, /AZURE_RESOURCE_GROUP/)
     }
     assert.match(release, /needs\.routing\.outputs\.current-main == 'true'/)
     assert.match(release, /source_sha: \$\{\{ github\.sha \}\}/)
